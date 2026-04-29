@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="import_email_broker_template" model="mail.template">
+            <field name="name">Email Broker Template</field>
+            <field name="model_id" ref="oit_followup_importing.model_followup_importing"/>
+            <field name="email_from">"${object.company_id.name | safe}" &lt;${(object.company_id.email or user.email) | safe}&gt;</field>
+            <field name="email_to">${object.broker_id.mail}</field>
+            <field name="subject">Ref ${object.name or 'n/a' }</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="lang">${user.lang}</field>
+            <field name="body_html"><![CDATA[
+                <p style="margin: 0px; padding: 0px; font-size: 13px;text-align:right;">
+..
+                السلام عليكم و رحمة الله و بركاته
+
+                <br/>
+                :
+مرفق مستندات شحنة مستوردة لصالح ${object.invoice_to.name or '' } لزوم التخليص وفق البيانات التالية
+
+  <br/>
+  
+  بلد المنشاء:
+ ${object.orgn_country_id.name or '' }
+ *
+ <br/>
+ المادة المستوردة:
+ ${object.material_type.name or '' }
+ *
+  <br/>
+  عدد الحاويات:
+  ${object.container_num or '' }
+  *
+   <br/>
+  تاريخ الوصول:
+  ${object.exp_date or ''  }
+  *
+  <br/>
+  ميناء الوصول:
+  ${object.shipping_port_id.name or ''  }
+  *
+  <br/>
+   <span> ${object.shipping_type_id.name or ''  }</span>
+   <span>:نوع البوليصة </span>
+ 
+   <span>*</span>
+   
+  <br/>
+ 
+  <span>سابر:</span>
+  <span> ${object.reference_no or ''  }</span>
+   <span>*</span>
+  
+
+  <br/>
+  PDF
+   المستندات الاصلية مرفقة في صيغة
+   
+  *
+  <br/>
+   الشحن بعد التخليص لمستودعنا في مدينة :
+  ${object.deliver_to.name or ''  }
+  *
+  <br/>
+   اللتسليم التواصل مع
+  ${object.contact_to.name or ''  }
+  رقم
+  ${object.contact_phone or ''  }
+  *
+  <br/>
+   ${object.site_url or '' }
+                   :
+  موقع المستودع
+  *
+   <br/>
+  
+ 
+نأمل التكرم بإنهاء إجراءات التخليص بالسرعة الممكنة و إشعارنا بالمستجدات أولاً بأول..
+ولكم جزيل الشكر
+</p>
+                 ]]>
+            </field>
+
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="followup_importing" model="ir.module.category">
+            <field name="name">Follow-up Importing</field>
+            <field name="sequence" eval="1"/>
+        </record>
+
+        <record id="followup_importing_user" model="res.groups">
+            <field name="name">Follow-up Importing User</field>
+            <field name="category_id" ref="oit_followup_importing.followup_importing"/>
+            <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user'))]"/>
+        </record>
+
+         <record id="followup_importing_manager" model="res.groups">
+            <field name="name">Follow-up Importing Manager</field>
+            <field name="category_id" ref="oit_followup_importing.followup_importing"/>
+            <field name="implied_ids" eval="[(4, ref('purchase.group_purchase_user')),(4, ref('oit_followup_importing.followup_importing_user'))]"/>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Inherit Form View to Modify it -->
+        <record id="import_view_company_form" model="ir.ui.view">
+            <field name="name">res.company</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='vat']" position="after">
+                    <field name="import_card_num"/>
+                </xpath>
+
+
+            </field>
+        </record>
+
+
+        <!-- Inherit Form View to Modify it -->
+        <record id="import_view_partner_form" model="ir.ui.view">
+            <field name="name">res.partner.form</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+
+                <group name="purchase" position="inside">
+                    <field name="is_import"  invisible="supplier_rank == False"/>
+                    <field name="incoterm_id" widget="selection" invisible="is_import == False"/>
+                </group>
+                 <xpath expr="//field[@name='state_id']" position="attributes">
+                    <attribute name="required">is_import == True</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

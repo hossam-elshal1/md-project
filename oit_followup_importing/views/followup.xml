@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="followup_importing_list_view" model="ir.ui.view">
+            <field name="name">followup.importing.list</field>
+            <field name="model">followup.importing</field>
+            <field name="arch" type="xml">
+                <list string="Follow-up Importing">
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="currency_id"/>
+                    <field name="container_num"/>
+                    <field name="branch_id"/>
+                    <field name="date"/>
+                    <field name="cost" sum="Total"/>
+                    <field name="exp_date"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="followup_importing_form_view" model="ir.ui.view">
+            <field name="name">followup.importing.form</field>
+            <field name="model">followup.importing</field>
+            <field name="arch" type="xml">
+                <form string="Follow-up Importing">
+                    <header>
+                        <button name="action_done" string="Done" class="oe_highlight" type="object"
+                                invisible="state in ('done','cancel')"/>
+                        <button name="action_back" string="Back"
+                                groups="oit_followup_importing.followup_importing_manager"
+                                invisible="state != 'cancel'" class="oe_highlight"
+                                type="object"/>
+                        <button name="action_cancel" string="Cancel" class="oe_highlight" type="object"
+                                invisible="state != 'cancel'"/>
+                        <field name="state" widget="statusbar"
+                               statusbar_visible="inv,doc,send_broker,clear,send_action,cancel,done"
+                               statusbar_colors='{"inv":"blue","doc":"blue","send_broker":"blue","clear":"send_action","inv":"blue","cancel":"red","done":"green"}'/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" invisible="not name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <field name="date" invisible="state != 'inv'"/>
+                            <field name="is_back" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Invoice Details">
+                                <group>
+                                    <group>
+                                        <field name="partner_id" readonly="state != 'inv'"/>
+                                        <field name="ref_num" readonly="state != 'inv'"/>
+                                        <field name="branch_id" readonly="state != 'inv'"/>
+                                        <field name="inv_date" readonly="state != 'inv'"/>
+                                        <field name="currency_id" readonly="state != 'inv'"/>
+                                        <field name="country_id" readonly="state != 'inv'"/>
+                                        <field name="container_num" style="width: 30%;" readonly="state != 'inv'"/>
+                                        <field name="packing_list" readonly="state != 'inv'"/>
+                                        <label for="attach_inv_details"/>
+                                        <div class="o_row">
+                                            <field name="attach_inv_details" filename="fname_attach_inv_details"/>
+                                            <field name="fname_attach_inv_details" readonly="1"/>
+                                        </div>
+                                        <label for="attach_packing" readonly="state != 'inv'" invisible="not packing_list"/>
+                                        <div class="o_row">
+                                            <field name="attach_packing" filename="file_name"
+                                                   invisible="packing_list == False" required="packing_list == True"/>
+                                            <field name="file_name" readonly="1"/>
+                                        </div>
+                                        <field name="invoice_to" readonly="state != 'inv'"/>
+                                        <field name="orgn_country_id" readonly="state != 'inv'"/>
+
+                                    </group>
+                                    <group string="Materials">
+                                        <field name="material" readonly="state != 'inv'"/>
+                                        <field name="cost" style="width: 30%;" readonly="state != 'inv'"/>
+                                        <field name="material_type" readonly="state != 'inv'"/>
+                                        <!--                                    <field name="product_ids"  nolabel="1" widget="one2many_list" mode="tree" context="{'default_import_id':active_id}">-->
+                                        <!--                                        <tree string="Products Lines" editable="bottom">-->
+                                        <!--                                            <field name="name"/>-->
+
+                                        <!--                                            <field name="cost"/>-->
+                                        <!--                                        </tree>-->
+                                        <!--                                    </field>-->
+
+
+                                    </group>
+                                </group>
+                                <!--                                 <group class="oe_subtotal_footer oe_right">-->
+                                <!--                                         <field name="total_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>-->
+                                <!--                                 </group>-->
+                            </page>
+                            <page string="Documents Process">
+                                <group>
+                                    <group string="Saber Certificate">
+                                        <field name="request_no" readonly="state not in ['inv', 'doc']"/>
+                                        <field name="reference_no" readonly="state not in ['inv', 'doc']"/>
+                                        <label for="attach_saber_cer" readonly="state not in ['inv', 'doc']"/>
+                                        <div class="o_row">
+                                            <field name="attach_saber_cer" filename="fname_saber_cer" readonly="state not in ['inv', 'doc']"/>
+                                            <field name="fname_saber_cer" invisible="1"  readonly="state not in ['inv', 'doc']"/>
+                                        </div>
+
+                                    </group>
+                                    <group string="Shipment BL">
+                                        <field name="bl_no" readonly="state not in ['inv', 'doc']"/>
+                                        <field name="shipping_company_id" readonly="state not in ['inv', 'doc']"/>
+                                        <field name="shipping_type_id" readonly="state not in ['inv', 'doc']"/>
+                                        <field name="shipping_city_id" readonly="state not in ['inv', 'doc']"/>
+                                        <field name="shipping_port_id" readonly="state not in ['inv', 'doc']"/>
+                                        <field name="exp_date"/>
+                                        <label for="attach_shipment_cer"/>
+                                        <div class="o_row">
+                                            <field name="attach_shipment_cer" filename="fname_shipment_cer" readonly="state not in ['inv', 'doc']"/>
+                                            <field name="fname_shipment_cer" invisible="1"/>
+                                        </div>
+                                    </group>
+                                    <group string="Origin Certificate">
+                                        <field name="origin_cert" readonly="state not in ['inv', 'doc']"/>
+                                        <field name="attach_certificate" filename="file_name_cert" readonly="state not in ['inv', 'doc']"
+                                               invisible="not origin_cert" required="not origin_cert"/>
+                                        <field name="file_name_cert" invisible="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Send to Broker">
+                                <group>
+                                    <group>
+                                        <field name="send_broker" readonly="state not in ['inv', 'doc', 'send_broker']"/>
+                                        <field name="broker_id" invisible="not send_broker" readonly="state not in ['inv', 'doc', 'send_broker']"/>
+                                        <field name="sent_date" invisible="not send_broker" readonly="state not in ['inv', 'doc', 'send_broker']"/>
+                                        <field name="attach_origin_country" invisible="1"
+                                               filename="fname_origin_country"/>
+                                        <field name="fname_origin_country" invisible="1"/>
+                                        <button name="action_send_broker" string="Send To Broker" class="oe_highlight"
+                                                type="object" invisible="not send_broker or state != 'send_broker'"/>
+                                    </group>
+                                    <group>
+                                        <field name="deliver_to" readonly="state not in ['inv', 'doc', 'send_broker']"/>
+                                        <field name="contact_to" readonly="state not in ['inv', 'doc', 'send_broker']"/>
+                                        <field name="contact_phone" readonly="state not in ['inv', 'doc', 'send_broker']"/>
+                                        <field name="site_url" readonly="state not in ['inv', 'doc', 'send_broker']"/>
+                                        <field name="attachment_ids" invisible="1" widget="many2many_binary"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Clearance and Customs">
+                                <group>
+                                    <group string="Clearance">
+                                        <field name="sadad_state" readonly="state not in ['inv', 'doc', 'send_broker', 'clear']"/>
+                                        <field name="broker_fees" readonly="state not in ['inv', 'doc', 'send_broker', 'clear']"/>
+                                        <field name="attach_fees" filename="file_name_fees" readonly="state not in ['inv', 'doc', 'send_broker', 'clear']"
+                                               invisible="broker_fees == 0" required="broker_fees &gt; 0"/>
+                                        <field name="file_name_fees" invisible="1"/>
+                                    </group>
+                                    <group string="Customs">
+                                        <field name="customs_no" readonly="state not in ['inv', 'doc', 'send_broker', 'clear']"/>
+                                        <field name="customs_fees" readonly="state not in ['inv', 'doc', 'send_broker', 'clear']"/>
+                                        <field name="sadad_ref" readonly="state not in ['inv', 'doc', 'send_broker', 'clear']"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Send Internal Action">
+                                <button name="action_create_rfq" string="Create RFQ" class="oe_highlight" type="object"
+                                        invisible="not purchase_id or state != 'send_action'"/>
+                                <br/>
+                                <group>
+                                    <field name="purchase_id"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter/>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_followup_importing" model="ir.actions.act_window">
+            <field name="name">Follow-up Importing</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">followup.importing</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    No Records Yet
+                </p>
+                <p>
+                    Click New To Create a Follow-up Importing
+                </p>
+            </field>
+        </record>
+
+        <menuitem id="menu_followup_importing"
+                  name="Follow-up Importing"
+                  parent="purchase.menu_procurement_management"
+                  action="action_followup_importing"
+                  sequence="25"/>
+
+    </data>
+</odoo>

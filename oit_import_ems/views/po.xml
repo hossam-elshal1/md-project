@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <record id="import_purchase_order_form" model="ir.ui.view">
+            <field name="name">purchase.order</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase.purchase_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='partner_ref']" position="after">
+                    <field name="order_type" widget="radio"/>
+                    <field name="follow_import_id" invisible="follow_import_id == False"/>
+                    <field name="followup_done" invisible="1"/>
+                </xpath>
+
+                <xpath expr="//button[@name='button_confirm']" position="after">
+                    <button name="followup_import" type="object"
+                            invisible="order_type != 'Imported' and state != 'purchase' and followup_done == True"
+                            string="Followup Import" class="oe_highlight" id="followup"/>
+                </xpath>
+
+                <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                    <button name="action_view_followup_importing"
+                            type="object"
+                            class="oe_stat_button order-3"
+                            icon="fa-star"
+                            groups="oit_import_ems.followup_importing_user">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">
+                                <field name="len_followup" widget="statinfo"/>
+                            </span>
+                        </div>
+                    </button>
+                </xpath>
+
+            </field>
+        </record>
+
+        <record id="import_purchase_order_view_form_inherit" model="ir.ui.view">
+            <field name="name">purchase.order</field>
+            <field name="model">purchase.order</field>
+            <field name="inherit_id" ref="purchase_stock.purchase_order_view_form_inherit"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='incoterm_id']" position="attributes">
+                    <attribute name="force_save">1</attribute>
+                    <attribute name="required">order_type == 'Imported'</attribute>
+                </xpath>
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

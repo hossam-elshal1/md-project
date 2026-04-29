@@ -1,0 +1,14 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_followup_importing_user,followup_importing,model_followup_importing,oit_followup_importing.followup_importing_user,1,1,1,0
+access_followup_importing_manger,followup_importing,model_followup_importing,oit_followup_importing.followup_importing_manager,1,1,1,1
+access_res_branch,res_branch,model_res_branch,,1,1,1,1
+access_model_shipping_company,shipping_company,model_shipping_company,,1,1,1,1
+access_model_shipping_type,shipping_type,model_shipping_type,,1,1,1,1
+access_model_shipping_city,shipping_city,model_shipping_city,,1,1,1,1
+access_model_shipping_port,shipping_port,model_shipping_port,,1,1,1,1
+access_model_res_broker,res_broker,model_res_broker,,1,1,1,1
+access_invoice_person,invoice_person,model_invoice_person,,1,1,1,1
+access_origin_country,origin_country,model_origin_country,,1,1,1,1
+access_material_type,material_type,model_material_type,,1,1,1,1
+access_send_deliver,send_deliver,model_send_deliver,,1,1,1,1
+access_model_send_contact,model_send_contact,model_send_contact,,1,1,1,1

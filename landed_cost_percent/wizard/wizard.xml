@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="landed_cost_percent_wizard_form" model="ir.ui.view">
+            <field name="name">land_cost.percent.wizard</field>
+            <field name="model">land_cost.percent.wizard</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <group invisible="1">
+                            <field name="stock_picking_ids" widget="many2many_tags"/>
+                        </group>
+                        <group col="1" string="Products Lines" >
+                                <field name="wizard_line_ids" force_save="1" options="{'no_create_edit': True, 'no_create': True}" nolabel="1" widget="one2many_list" mode="list">
+                                    <list string="Products Lines" editable="bottom" create="false">
+                                        <field name="move_id" invisible="1"/>
+                                        <field name="picking_id" invisible="1"/>
+                                        <field name="product_id"  readonly="1"/>
+                                        <field name="qty"  readonly="1"/>
+                                        <field name="percent"/>
+                                    </list>
+                                </field>
+
+                        </group>
+                         <footer>
+                        <button string="Confirm" class="btn-primary" name="action_confirm" type="object"/>
+                        <button string="Cancel" class="btn-default" special="cancel" />
+                    </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="action_landed_cost_wizard" model="ir.actions.act_window">
+            <field name="name">Product Moves</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">land_cost.percent.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="landed_cost_percent_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+        <!-- This Menu Item must have a parent and an action -->
+<!--        <menuitem id="menu_action_landed_cost_wizard" name="Landed Cost Moves Percent" parent="stock.menu_warehouse_config" action="action_landed_cost_wizard" sequence=""/>-->
+
+
+    </data>
+</odoo>

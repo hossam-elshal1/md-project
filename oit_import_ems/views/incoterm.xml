@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+                <record id="stage_account_incoterms_form" model="ir.ui.view">
+            <field name="name">account.incoterms</field>
+            <field name="model">account.incoterms</field>
+            <field name="inherit_id" ref="account.account_incoterms_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//field[@name='code']" position="after">
+                     <field name="stage_ids" widget="many2many_tags"/>
+                    <!-- Add your fields or attributes here -->
+                </xpath>
+
+            </field>
+        </record>
+
+
+        <record id="shipping_track_state_form" model="ir.ui.view">
+            <field name="name">shepping.track.state</field>
+            <field name="model">shepping.track.state</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="incoterm_ids" widget="many2many_tags"/>
+                            <field name="rec_index" />
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="shipping_track_state_tree" model="ir.ui.view">
+            <field name="name">shepping.track.state.tree</field>
+            <field name="model">shepping.track.state</field>
+            <field name="arch" type="xml">
+                <list string="">
+                    <field name="name"/>
+                     <field name="rec_index" />
+                      <field name="incoterm_ids" widget="many2many_tags"/>
+
+                </list>
+            </field>
+        </record>
+
+        <record id="action_shepping_track_state" model="ir.actions.act_window">
+            <field name="name">shipping track stage</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">shepping.track.state</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+              <p class="oe_view_nocontent_create">
+                <!-- Add Text Here -->
+              </p><p>
+                <!-- More details about what a user can do with this object will be OK -->
+              </p>
+            </field>
+        </record>
+        <!-- This Menu Item must have a parent and an action -->
+        <menuitem id="menu_shepping_track_state" name="Shipping Track Stage" parent="oit_import_ems.importing_config"  action="action_shepping_track_state" sequence="5"/>
+
+
+
+    </data>
+</odoo>

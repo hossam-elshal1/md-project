@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Inherit Form View to Modify it -->
+        <record id="percent_view_stock_landed_cost_form" model="ir.ui.view">
+            <field name="name">stock.landed.cost</field>
+            <field name="model">stock.landed.cost</field>
+            <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+            <field name="arch" type="xml">
+                 <xpath expr="//field[@name='cost_lines']/list/field[@name='price_unit']" position="after">
+                    <button name="set_percent"  class="oe_highlight" type="object" string="Set Percent" invisible="split_method != 'by_percent' and parent.state != 'draft'"/>
+                </xpath>
+                 <xpath expr="//field[@name='valuation_adjustment_lines']/list/field[@name='product_id']" position="after">
+                     <field name="land_cost_per"/>
+                </xpath>
+
+
+            </field>
+        </record>
+
+
+    </data>
+</odoo>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- LIST VIEW: add Margin and Real Inventory Valuation as optional columns -->
+    <record id="view_account_invoice_report_list_inherit" model="ir.ui.view">
+        <field name="name">account.invoice.report.list.inherit.sales_enhancement</field>
+        <field name="model">account.invoice.report</field>
+        <field name="inherit_id" ref="account.account_invoice_report_view_tree"/>
+        <field name="arch" type="xml">
+            <!-- Insert after inventory_value -->
+            <xpath expr="//field[@name='inventory_value']" position="after">
+                <field name="real_margin"
+                       string="Margin"
+                       optional="show"
+                       sum="Total"/>
+                <field name="real_inventory_valuation"
+                       string="Real Inventory Valuation"
+                       optional="show"
+                       sum="Total"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- PIVOT VIEW: add Margin and Real Inventory Valuation -->
+    <record id="view_account_invoice_report_pivot_inherit" model="ir.ui.view">
+        <field name="name">account.invoice.report.pivot.inherit.sales_enhancement</field>
+        <field name="model">account.invoice.report</field>
+        <field name="inherit_id" ref="account.view_account_invoice_report_pivot"/>
+        <field name="arch" type="xml">
+            <xpath expr="//pivot" position="inside">
+                <field name="real_margin" type="measure"/>
+                <field name="real_inventory_valuation" type="measure"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- GRAPH VIEW: add Margin and Real Inventory Valuation -->
+    <record id="view_account_invoice_report_graph_inherit" model="ir.ui.view">
+        <field name="name">account.invoice.report.graph.inherit.sales_enhancement</field>
+        <field name="model">account.invoice.report</field>
+        <field name="inherit_id" ref="account.view_account_invoice_report_graph"/>
+        <field name="arch" type="xml">
+            <xpath expr="//graph" position="inside">
+                <field name="real_margin" type="measure"/>
+                <field name="real_inventory_valuation" type="measure"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

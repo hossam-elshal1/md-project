@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="product_prod_broker_fees" model="product.product">
+          <field name="name">Broker Fees</field>
+          <field name="type">service</field>
+          <field name="landed_cost_ok" eval="True"/>
+        </record>
+         <record id="product_prod_window_fees" model="product.product">
+          <field name="name">El Nafizah Fees</field>
+          <field name="type">service</field>
+          <field name="landed_cost_ok" eval="True"/>
+        </record>
+         <record id="product_prod_customs_fees" model="product.product">
+          <field name="name">Customs Fees</field>
+          <field name="type">service</field>
+          <field name="landed_cost_ok" eval="True"/>
+        </record>
+        <record id="product_prod_bank_exp_cost" model="product.product">
+          <field name="name">Bank Expenses</field>
+          <field name="type">service</field>
+          <field name="landed_cost_ok" eval="True"/>
+        </record>
+        <record id="product_prod_doc_cost" model="product.product">
+          <field name="name">Documentary Credits</field>
+          <field name="type">service</field>
+          <field name="landed_cost_ok" eval="True"/>
+        </record>
+
+
+
+        <record id="email_broker_template" model="mail.template">
+           <field name="name">Email Broker Template</field>
+           <field name="model_id" ref="oit_import_ems.model_followup_importing"/>
+           <field name="email_from">${(object.company_id.email |safe}</field>
+           <field name="email_to" >${object.broker_id.mail}</field>
+           <field name="subject">Ref ${object.name or 'n/a' }</field>
+           <field name="auto_delete" eval="True"/>
+           <field name="lang">${user.lang}</field>
+           <field name="body_html"><![CDATA[
+                <p>Hi</p>
+                <br/>
+                <p>Here is the details of open Importing</p>
+                <br/>
+                 ]]>
+           </field>
+       </record>
+
+    </data>
+</odoo>

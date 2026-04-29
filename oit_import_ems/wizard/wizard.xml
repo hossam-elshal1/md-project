@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="import_followup_wizard_form" model="ir.ui.view">
+            <field name="name">import.followup.wizard</field>
+            <field name="model">import.followup.wizard</field>
+            <field name="arch" type="xml">
+                <form string="">
+                    <sheet>
+                        <group>
+                            <field name="po_id"/>
+                            <field name="action_type"/>
+                            <field name="track_type"/>
+                            <field name="followup_id" invisible="action_type == 'new'" required="action_type == 'Current'"/>
+                        </group>
+                        <group col="1" string="Products Lines" invisible="track_type == 'all'">
+                                <field name="wizard_line_ids" force_save="1" options="{'no_create_edit': True, 'no_create': True}" nolabel="1" widget="one2many_list" mode="list">
+                                    <list string="Products Lines" editable="bottom" create="false">
+                                        <field name="product_id" readonly="1"/>
+                                        <field name="po_line_id"  readonly="1"/>
+                                        <field name="product_qty"/>
+                                    </list>
+                                </field>
+
+                        </group>
+                         <footer>
+                        <button string="Confirm" class="btn-primary" name="action_confirm" type="object"/>
+                        <button string="Cancel" class="btn-default" special="cancel" />
+                    </footer>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        <record id="action_import_followup_wizard" model="ir.actions.act_window">
+            <field name="name">Import Followup</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">import.followup.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="import_followup_wizard_form"/>
+            <field name="target">new</field>
+        </record>
+
+
+    </data>
+</odoo>
